@@ -1,0 +1,17 @@
+{
+  "name": "mongodb-source",
+  "config": {
+    "connector.class": "com.mongodb.kafka.connect.MongoSourceConnector",
+    "tasks.max": "1",
+    "connection.uri": "mongodb://mongodb:27017",
+    "database": "weather",
+    "collection": "readings",
+    "topic.prefix": "mongo",
+    "startup.mode": "copy_existing",
+    "publish.full.document.only": "true",
+    "output.format.value": "json",
+    "output.json.formatter": "com.mongodb.kafka.connect.source.json.formatter.SimplifiedJson",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.storage.StringConverter"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "clickhouse-sink",
+  "config": {
+    "connector.class": "com.clickhouse.kafka.connect.ClickHouseSinkConnector",
+    "tasks.max": "1",
+    "topics": "weather_tabular",
+    "hostname": "clickhouse",
+    "port": "8123",
+    "database": "weather",
+    "username": "default",
+    "password": "",
+    "ssl": "false",
+    "exactlyOnce": "false",
+    "bypassSchemaValidation": "true",
+    "client_version": "V1",
+    "topic2TableMap": "weather_tabular=predictions",
+    "consumer.override.auto.offset.reset": "latest",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081"
+  }
+}

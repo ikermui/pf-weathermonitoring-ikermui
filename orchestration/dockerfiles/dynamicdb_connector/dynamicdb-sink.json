@@ -1,0 +1,19 @@
+{
+  "name": "elasticsearch-sink",
+  "config": {
+    "connector.class": "io.confluent.connect.elasticsearch.ElasticsearchSinkConnector",
+    "tasks.max": "1",
+    "topics": "weather_api",
+    "connection.url": "http://elasticsearch:9200",
+    "type.name": "_doc",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "key.ignore": "true",
+    "schema.ignore": "false",
+    "auto.create.indices.at.start": "true",
+    "transforms": "AddTimestamp",
+    "transforms.AddTimestamp.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.AddTimestamp.timestamp.field": "ingest_time"
+  }
+}

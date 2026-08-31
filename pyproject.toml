@@ -1,0 +1,15 @@
+[project]
+name = "proyectofinal-weather-monitoring-ikermuinos"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "avro-python3>=1.10.2",
+    "confluent-kafka>=2.14.0",
+    "joblib>=1.5.3",
+    "pandas>=3.0.2",
+    "pymongo>=4.17.0",
+    "requests>=2.33.1",
+    "scikit-learn>=1.8.0",
+]

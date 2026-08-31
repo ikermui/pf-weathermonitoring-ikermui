@@ -1,0 +1,6 @@
+dependencies:
+  - confluent-kafka[avro]
+  - requests
+  - scikit-learn
+  - joblib
+  - pandas
